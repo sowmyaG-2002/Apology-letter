@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Decision 😌</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top, #2b0a1f, #000000);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh; /* FIXED */
+            padding: 100px 20px 80px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 50px;
+            text-shadow: 0 0 25px #ff2e63;
+            animation: slideDown 0.8s ease;
+        }
+
+        p {
+            width: 85%;
+            margin: auto;
+            line-height: 2;
+            font-size: 24px;
+        }
+
+        .quote {
+            font-size: 30px;
+            margin: 40px auto;
+            width: 85%;
+            font-weight: bold;
+            line-height: 1.8;
+            text-shadow: 0 0 15px #ff2e63;
+            animation: fadeQuote 1.5s ease forwards;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .next-btn {
+            background: #ff2e63;
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: white;
+            color: #ff2e63;
+            transform: scale(1.1);
+        }
+
+        /* FINAL MOVING BUTTON */
+        #sorryBtn {
+            position: fixed;
+            left: 50%;
+            top: 65%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: #ff2e63;
+            box-shadow: 0 0 30px #ff2e63;
+            z-index: 999;
+        }
+
+        #laughEmoji {
+            font-size: 80px;
+            display: none;
+            margin-top: 30px;
+            pointer-events: none;
+            animation: shake 0.5s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeQuote {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(6px, -6px); }
+            50% { transform: translate(-6px, 6px); }
+            75% { transform: translate(6px, 6px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            color: #ff2e63;
+            animation: floatUp 6s linear infinite;
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>READ THIS 😌</h1>
+    <p>
+        You hurt me.<br><br>
+        And silence feels heavier than words.<br><br>
+        But I still care enough to say what my heart is feeling.
+    </p>
+    <button class="next-btn" onclick="goToPage(2)">Continue ➡</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h1>Some Truths 💔</h1>
+
+    <div class="quote">
+        Love is not about proving who is right in an argument,
+        it is about remembering that the person in front of you
+        matters more than winning.
+    </div>
+
+    <div class="quote">
+        Real maturity is not staying silent in ego,
+        but choosing to fix what is broken
+        before distance replaces closeness.
+    </div>
+
+    <div class="quote">
+        When two hearts truly care,
+        they don’t build walls —
+        they rebuild bridges and walk back together.
+    </div>
+
+    <button class="next-btn" onclick="goToPage(3)">
+        Go To Final Page ➡
+    </button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+    <h1>If YOU want to fix this...</h1>
+    <p>Catch the SORRY button 😈</p>
+
+    <button id="sorryBtn">SORRY 😜</button>
+    <div id="laughEmoji">😈😂😈</div>
+</div>
+
+<script>
+function goToPage(pageNumber) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + pageNumber).classList.add("active");
+
+    if (pageNumber === 3) {
+        resetButton();
+    }
+}
+
+const btn = document.getElementById("sorryBtn");
+const laugh = document.getElementById("laughEmoji");
+
+function resetButton() {
+    btn.style.left = "50%";
+    btn.style.top = "65%";
+    btn.style.transform = "translate(-50%, -50%)";
+    laugh.style.display = "none";
+}
+
+function moveButton() {
+    const padding = 20;
+
+    const maxX = window.innerWidth - btn.offsetWidth - padding;
+    const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+    btn.style.transform = "none";
+
+    laugh.style.display = "block";
+}
+
+// Button escapes when mouse gets close
+document.addEventListener("mousemove", function(e) {
+    if (!document.getElementById("page3").classList.contains("active")) return;
+
+    const rect = btn.getBoundingClientRect();
+    const distance = Math.sqrt(
+        Math.pow(e.clientX - (rect.left + rect.width/2), 2) +
+        Math.pow(e.clientY - (rect.top + rect.height/2), 2)
+    );
+
+    if (distance < 120) {
+        moveButton();
+    }
+});
+
+// Safety
+btn.addEventListener("click", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 600);
+</script>
+
+</body>
+</html>
